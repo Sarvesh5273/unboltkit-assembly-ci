@@ -1,0 +1,18 @@
+{
+  "name": "unboltkit-assembly-ci-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "UnboltKit Assembly CI — Kiro Crew app & automated 3D .glb CAD repairability gate",
+  "workspaces": [
+    "packages/*",
+    "tools/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm --workspace=@unboltkit/cad-auditor-mcp run build && npm --workspace=@unboltkit/crew-assembly-ci run build",
+    "test": "npm --workspace=@unboltkit/crew-assembly-ci test",
+    "typecheck": "npm --workspace=@unboltkit/crew-assembly-ci run typecheck",
+    "audit": "node apps/crew-assembly-ci/scripts/run-audit.mjs"
+  }
+}
